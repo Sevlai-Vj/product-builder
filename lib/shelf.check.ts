@@ -70,4 +70,14 @@ const biggest = fromLink("om0320123-op0320123-om2320123-op2320123-om4310123-op43
 assert.deepEqual(size(biggest), { width: 270, height: 214, depth: 36 });
 assert.deepEqual(freePlaces(biggest), []);
 
+let walking = pair;
+for (let i = 0; i < 40; i++) {
+  walking = [freePlaces(walking)[0], ...walking].slice(0, 2);
+  assert.equal(problem(walking), null);
+  const { x } = walking[0];
+  const again = fromLink(toLink(walking));
+  assert.deepEqual(again.map((part) => ({ ...part, x: part.x - again[0].x + x })), walking);
+}
+assert.equal(walking[0].x, pair[0].x - 40);
+
 console.log("Building rules, price and link are fine.");

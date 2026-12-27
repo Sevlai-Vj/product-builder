@@ -58,9 +58,7 @@ export function problem(parts: Part[]) {
   const ground = all.filter((cell) => cell.y === 0);
 
   if (new Set(all.map(nameOf)).size < all.length) return "There is already a part in this place.";
-  if (left < 0 || right > columnLetters.length || right - left > most.columns) {
-    return `${fullWidth} cm is the widest this shelf can be.`;
-  }
+  if (right - left > most.columns) return `${fullWidth} cm is the widest this shelf can be.`;
   if (rows > most.rows) return `${fullHeight} cm is the tallest this shelf can be.`;
   if (hanging(parts).length > 0) return "Every part needs another one below it.";
   if (ground.length < right - left) return "That would cut the shelf in two. Start at one end.";
@@ -128,9 +126,12 @@ export function price(parts: Part[]) {
 }
 
 export function toLink(parts: Part[]) {
+  const { left, right } = edges(parts);
+  const hasLetters = left >= 0 && right <= columnLetters.length;
+  const shift = hasLetters ? 0 : columnLetters.indexOf("m") - left;
   return parts
     .map(({ x, y, wide, high, kind, colour, things }) => {
-      return kindLetters[kinds.indexOf(kind)] + columnLetters[x] + y + wide + high + colour + things.join("");
+      return kindLetters[kinds.indexOf(kind)] + columnLetters[x + shift] + y + wide + high + colour + things.join("");
     })
     .join("-");
 }
