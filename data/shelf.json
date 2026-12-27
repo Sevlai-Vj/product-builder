@@ -1,0 +1,28 @@
+{
+  "part": { "width": 45, "height": 40, "depth": 36 },
+  "legs": 14,
+  "most": { "columns": 6, "rows": 5, "joinedColumns": 3, "joinedRows": 2 },
+  "prices": {
+    "legs": 48,
+    "open": { "first": 89, "more": 50 },
+    "door": { "first": 129, "more": 86 },
+    "drawers": { "first": 169, "more": 90 }
+  },
+  "colours": [
+    { "name": "Tomato", "paint": "#c93a22" },
+    { "name": "Beetroot", "paint": "#641a30" },
+    { "name": "Butter", "paint": "#efc765" },
+    { "name": "Milk", "paint": "#f1e8da" },
+    { "name": "Pistachio", "paint": "#a3bd8b" },
+    { "name": "Harbour", "paint": "#8fb1cc" },
+    { "name": "Ink", "paint": "#27448c" }
+  ],
+  "things": ["Nothing", "Books", "Lamp", "Radio", "Cat", "Plant", "Cups", "Oranges"],
+  "designs": [
+    { "name": "Staircase", "link": "rm021600-do01106-op01152-om11123-on121345-dm21147-on21111" },
+    { "name": "Sideboard", "link": "dl021457-rn021500-op021331-ol121164-rn11100" },
+    { "name": "Library", "link": "rm0311000-om1323154-dp01206-op21122" },
+    { "name": "Tower", "link": "dn021660-on122145-rn321400-on41123" },
+    { "name": "One part", "link": "on01104" }
+  ]
+}

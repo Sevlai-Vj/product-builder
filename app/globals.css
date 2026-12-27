@@ -1,0 +1,457 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-display: var(--font-bagel);
+  --font-sans: var(--font-albert);
+  --color-ink: #4a1023;
+  --color-wall: #eec2b7;
+  --color-milk: #fff7ee;
+}
+
+@layer base {
+  body {
+    @apply bg-wall font-sans font-semibold text-ink;
+  }
+
+  button {
+    @apply cursor-pointer;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 3px var(--color-milk);
+  }
+}
+
+main {
+  @apply relative isolate grid min-h-svh overflow-clip;
+  --edge: max(1.25rem, env(safe-area-inset-left), env(safe-area-inset-right));
+  grid-template: auto minmax(13rem, 1fr) auto auto auto / 1fr fit-content(50%);
+  grid-template-areas: "name total" "space space" "tools tools" "controls controls" "paints paints";
+}
+
+header {
+  @apply pointer-events-none z-10;
+  grid-area: name;
+  padding: 0.75rem 0 0 var(--edge);
+}
+
+h1 {
+  @apply font-display;
+  font-size: clamp(min(2.6rem, 11vw), 6.4vw, 7rem);
+  line-height: 0.95;
+}
+
+header p {
+  @apply text-sm leading-snug;
+  margin-top: 0.4rem;
+}
+
+.tools {
+  @apply z-10 flex flex-wrap items-center justify-between;
+  grid-area: tools;
+  padding: 0 calc(var(--edge) - 0.6rem) 0 var(--edge);
+}
+
+.again {
+  @apply flex min-h-11 items-center gap-2;
+}
+
+@media (max-width: 22rem) {
+  .again span {
+    @apply sr-only;
+  }
+}
+
+.space {
+  grid-area: space;
+}
+
+.stage {
+  @apply absolute inset-0 select-none overflow-hidden;
+  touch-action: pan-y;
+  transition: opacity 0.6s;
+}
+
+.stage canvas {
+  touch-action: pan-y !important;
+}
+
+.marks {
+  @apply pointer-events-none absolute inset-0;
+}
+
+.mark {
+  @apply absolute left-0 top-0 size-12 rounded-2xl;
+}
+
+.free {
+  @apply pointer-events-auto grid place-items-center;
+}
+
+.free .icon {
+  @apply size-7;
+  stroke-width: 3;
+}
+
+.icon {
+  @apply size-6 shrink-0 fill-none stroke-current;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.message {
+  @apply max-w-md text-lg;
+  padding: 2rem var(--edge);
+}
+
+.total {
+  @apply pointer-events-none z-10 grid content-start justify-items-end text-right text-sm;
+  grid-area: total;
+  padding: 0.9rem var(--edge) 0 0;
+}
+
+.total strong {
+  @apply font-display font-normal tabular-nums;
+  font-size: clamp(min(1.9rem, 9vw), 3.6vw, 4rem);
+  line-height: 1.1;
+}
+
+.view {
+  @apply flex;
+}
+
+.view button {
+  @apply grid size-11 place-items-center;
+}
+
+[aria-disabled="true"] {
+  @apply cursor-default opacity-40;
+}
+
+.controls {
+  @apply pointer-events-none z-10 grid gap-2;
+  grid-area: controls;
+  padding: 0.5rem var(--edge) 1.75rem;
+}
+
+.controls > * {
+  @apply pointer-events-auto mx-auto w-full max-w-xl;
+}
+
+.note {
+  @apply z-10 mt-3 flex items-center gap-2 self-start justify-self-center rounded-2xl bg-milk leading-snug;
+  grid-area: space;
+  max-width: calc(100% - 2 * var(--edge));
+}
+
+@media (max-height: 43rem) {
+  .note {
+    @apply mt-0 self-center;
+    grid-area: tools;
+  }
+}
+
+.note p {
+  @apply px-4 py-2;
+}
+
+.note button {
+  @apply min-h-11 shrink-0 rounded-2xl bg-ink px-4 text-milk;
+}
+
+.kinds {
+  @apply flex flex-wrap rounded-2xl bg-milk;
+}
+
+.kinds button {
+  @apply flex min-h-13 flex-auto items-center justify-center gap-1.5 rounded-2xl px-1;
+}
+
+.kinds [aria-pressed="true"],
+.actions [aria-pressed="true"],
+dialog [aria-pressed="true"] {
+  @apply bg-ink text-milk;
+}
+
+.actions {
+  @apply flex flex-wrap justify-between;
+}
+
+.actions button {
+  @apply grid min-h-14 min-w-14 flex-1 basis-14 content-start justify-items-center gap-0.5 rounded-2xl px-1 py-1.5 text-sm leading-tight;
+}
+
+.keep {
+  @apply flex gap-2;
+}
+
+.main {
+  @apply min-h-14 flex-1 rounded-2xl bg-ink text-lg font-bold text-milk;
+}
+
+.picture {
+  @apply grid min-h-14 w-14 place-items-center rounded-2xl bg-milk;
+}
+
+.paints {
+  @apply z-10 grid grid-cols-7;
+  grid-area: paints;
+}
+
+.paints button {
+  @apply relative min-h-14;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.paints button:focus-visible {
+  @apply z-10;
+  outline-offset: -6px;
+}
+
+.paints [aria-pressed="true"] {
+  margin-top: -1rem;
+  border-radius: 1rem 1rem 0 0;
+}
+
+.paints span {
+  @apply sr-only;
+}
+
+dialog {
+  @apply fixed inset-x-0 bottom-0 top-auto m-0 mx-auto w-full max-w-4xl rounded-t-3xl bg-milk text-ink;
+  max-height: 85svh;
+}
+
+dialog::backdrop {
+  background: transparent;
+}
+
+dialog form {
+  @apply grid gap-4;
+  padding: 1.25rem 1.25rem max(1.5rem, env(safe-area-inset-bottom));
+}
+
+dialog h2 {
+  @apply font-display text-2xl leading-tight;
+}
+
+.title {
+  @apply flex items-center justify-between gap-4;
+}
+
+.title button {
+  @apply min-h-11 rounded-2xl bg-ink px-5 text-milk;
+}
+
+.slots {
+  @apply flex gap-1;
+}
+
+.slots button {
+  @apply min-h-11 rounded-2xl px-5;
+}
+
+.things {
+  @apply grid gap-1;
+  grid-template-columns: repeat(auto-fit, minmax(max(4rem, 22%), 1fr));
+}
+
+.things button {
+  @apply grid min-h-16 content-center justify-items-center gap-1 rounded-2xl text-sm;
+}
+
+.designs {
+  @apply grid gap-x-4 gap-y-5;
+  grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr));
+}
+
+.designs button {
+  @apply grid justify-items-center gap-2 rounded-xl;
+}
+
+.designs svg {
+  @apply h-24 w-full self-end;
+}
+
+@media (min-width: 80rem) {
+  main {
+    --edge: 2.25rem;
+    grid-template: auto auto minmax(12rem, 1fr) auto auto auto / auto 1fr;
+    grid-template-areas: "name total" "again again" "space space" "tools tools" "controls controls" "paints paints";
+  }
+
+  .tools {
+    @apply contents;
+  }
+
+  .again {
+    @apply z-10 justify-self-start;
+    grid-area: again;
+    margin-left: var(--edge);
+  }
+
+  header {
+    padding-top: 1.5rem;
+  }
+
+  header p,
+  .total,
+  .again {
+    @apply text-lg;
+  }
+
+  .total {
+    padding-top: 1.75rem;
+  }
+
+  .space {
+    grid-area: 1 / 1 / 5 / 3;
+    margin: 1rem 5rem 0;
+  }
+
+  .view {
+    @apply z-10 justify-self-end;
+    grid-area: tools;
+    padding-right: calc(var(--edge) - 0.6rem);
+  }
+
+  .controls {
+    @apply flex flex-wrap items-end;
+    padding: 0.25rem var(--edge) 2.25rem;
+  }
+
+  .controls > * {
+    @apply mx-0 w-auto max-w-none;
+  }
+
+  .note {
+    @apply m-0 self-end text-lg;
+    grid-area: tools;
+  }
+
+  .kinds button {
+    @apply min-h-15 px-6 text-lg;
+  }
+
+  .actions {
+    @apply px-1;
+  }
+
+  .actions button {
+    @apply min-h-15 min-w-18 flex-none px-2.5;
+  }
+
+  .controls .keep {
+    @apply ml-auto;
+  }
+
+  .main {
+    @apply min-h-15 min-w-44 px-8 text-xl;
+  }
+
+  .picture {
+    @apply min-h-15 w-15;
+  }
+
+  .paints button {
+    @apply min-h-16;
+  }
+
+  .paints span {
+    @apply not-sr-only;
+  }
+
+  .paints > :nth-child(1),
+  .paints > :nth-child(2),
+  .paints > :nth-child(7) {
+    @apply text-milk;
+  }
+
+  dialog {
+    @apply bottom-6 rounded-3xl;
+  }
+
+  .low {
+    @apply bottom-0 min-h-42 max-w-none rounded-b-none;
+  }
+
+  .low form {
+    @apply relative mx-auto max-w-5xl gap-3 py-4;
+  }
+
+  .slots {
+    @apply absolute left-1/2 top-4 -translate-x-1/2;
+  }
+
+  .things {
+    grid-template-columns: repeat(8, 1fr);
+  }
+}
+
+@media (orientation: landscape) and (max-height: 32rem) {
+  main {
+    grid-template: auto minmax(9rem, 1fr) auto / 1fr 22rem;
+    grid-template-areas: "name total" "space controls" "paints paints";
+  }
+
+  h1 {
+    font-size: 2.6rem;
+  }
+
+  .tools {
+    @apply mt-2 flex-nowrap self-start justify-start gap-3;
+    grid-area: total;
+    padding: 0;
+  }
+
+  .again span {
+    @apply sr-only;
+  }
+
+  .controls {
+    @apply grid self-end gap-1;
+    padding-bottom: 1.25rem;
+  }
+
+  .note {
+    @apply -mt-3;
+    grid-area: controls;
+    margin-right: var(--edge);
+  }
+
+  .kinds button,
+  .main,
+  .picture {
+    @apply min-h-12;
+  }
+
+  .paints button {
+    @apply min-h-11;
+  }
+
+  dialog {
+    @apply left-auto top-0 w-88 rounded-l-3xl rounded-tr-none;
+    max-height: 100svh;
+  }
+}
+
+.lost {
+  @apply flex flex-col items-center justify-center gap-4 px-5 py-10 text-center text-lg;
+}
+
+.lost svg {
+  @apply w-full max-w-sm;
+}
+
+.lost a {
+  @apply grid min-h-14 place-items-center rounded-2xl bg-ink px-8 text-milk;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
